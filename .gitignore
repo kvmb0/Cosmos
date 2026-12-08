@@ -88,6 +88,16 @@ StyleCopReport.xml
 *.vspscc
 *.vssscc
 .builds
+_renderbuild/
+_render-shader-check/
+_restorebuild/
+_restorebuild2/
+_restorebuild3/
+_shadercheck/
+**/obj_restore/
+_sizebuild/
+_depthbuild/
+_finalbuild/
 *.pidb
 *.svclog
 *.scc
@@ -352,6 +362,13 @@ MigrationBackup/
 .ionide/
 
 build/
-# Tree/Kiva release bundles produced by build.bat
 /build/*.zip
 /build/*.exe
+
+# Local builds for renderer verification
+/_dx11-port-build/
+/_vertical-roll-build/
+obj_*/
+
+/_vertical-roll-build2/
+/_hud-2d-build/

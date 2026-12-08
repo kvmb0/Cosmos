@@ -3,15 +3,15 @@ del /S /F /Q build\*
 rmdir /s /q build
 mkdir build
 
-del /S /F /Q Kiva-MIDI\bin\x64\Release\*
-rmdir /s /q Kiva-MIDI\bin\x64\Release
+del /S /F /Q Cosmos-MIDI\bin\x64\Release\*
+rmdir /s /q Cosmos-MIDI\bin\x64\Release
 
-MSBuild.exe Kiva.sln /t:Kiva-MIDI /p:Configuration=Release /p:Platform=x64
-del /S Kiva-MIDI\bin\x64\Release\lib\*.xml 
-del /S Kiva-MIDI\bin\x64\Release\lib\*.pdb
-MSBuild.exe Kiva.sln /t:KivaInstaller /p:Configuration=Release /p:Platform=x64
+MSBuild.exe Cosmos.sln /t:Cosmos-MIDI /p:Configuration=Release /p:Platform=x64
+del /S Cosmos-MIDI\bin\x64\Release\lib\*.xml 
+del /S Cosmos-MIDI\bin\x64\Release\lib\*.pdb
+MSBuild.exe Cosmos.sln /t:CosmosInstaller /p:Configuration=Release /p:Platform=x64
 
-powershell -c Compress-Archive -Path Kiva-MIDI\bin\x64\Release\* -CompressionLevel Optimal -Force -DestinationPath build\KivaPortable.zip
-copy KivaInstaller\bin\Release\KivaInstaller.exe build\KivaInstaller.exe
+powershell -c Compress-Archive -Path Cosmos-MIDI\bin\x64\Release\* -CompressionLevel Optimal -Force -DestinationPath build\CosmosPortable.zip
+copy CosmosInstaller\bin\Release\CosmosInstaller.exe build\CosmosInstaller.exe
 
 pause
